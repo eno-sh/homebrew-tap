@@ -13,6 +13,7 @@ class EnoCoreAi < Formula
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-ai-linux-aarch64.tar.gz"
       sha256 "c19bc62c123319fec2267418ff31dc53f1141e5fe16a233313c54194caf435af"
     end
+    depends_on "gcc" # libgomp.so.1 for OpenMP
     depends_on "zstd"
   end
 
@@ -39,6 +40,7 @@ class EnoCoreAi < Formula
       (bin/"eno-core-ai").write_env_script libexec/"eno", DYLD_LIBRARY_PATH: paths.join(":")
     else
       paths << Formula["zstd"].opt_lib
+      paths << (Formula["gcc"].opt_lib/"gcc/current")
       (bin/"eno-core-ai").write_env_script libexec/"eno", LD_LIBRARY_PATH: paths.join(":")
     end
   end
