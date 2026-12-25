@@ -23,8 +23,8 @@ class Eno < Formula
       sha256 "5446016dbad1ca0388a77fdfae548a9ba5ff5712a61bcc7ca19d5aec560e7610"
     end
     on_arm do
-      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-epic-macos-aarch64.tar.gz"
-      sha256 "43cf5780b8f2b79eeca32523adb16d7b2c6e38548080c9ad06a9d17647ffd8a4"
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-macos-aarch64.tar.gz"
+      sha256 "f929554741dec095b57ad70bf64a2508bf062d3d95e289dedd28d4a75ae1d5f2"
     end
   end
 
@@ -32,7 +32,6 @@ class Eno < Formula
 
   def install
     libexec.install "eno", "lib"
-    libexec.install "ggml-backends" if File.directory?("ggml-backends")
     paths = [libexec/"lib", Formula["openssl@3"].opt_lib]
     if OS.mac?
       paths << Formula["icu4c@79"].opt_lib
