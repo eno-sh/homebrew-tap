@@ -6,12 +6,12 @@ class EnoCore < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-linux-x86_64.tar.gz"
-      sha256 "bac12998aa6358285a565ac8103ef923545881b0d87d3ca536bf2b9b959e0244"
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-linux-x86_64.tar.gz"
+      sha256 "990a6d7c03abfb357b36049277bd91ededa459b115cda70c80d50d74ea8009eb"
     end
     on_arm do
-      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-linux-aarch64.tar.gz"
-      sha256 "18c559a961ad1bcc6018d9d9c78823446604023216ad2d3c3a2b9fb82d1e8ef3"
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-linux-aarch64.tar.gz"
+      sha256 "a72ed84d72436aa375294221419a76616eea8d16e063a05f8b55992c9079abb2"
     end
     depends_on "zstd"
   end
