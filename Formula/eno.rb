@@ -7,24 +7,24 @@ class Eno < Formula
   on_linux do
     on_intel do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-linux-x86_64.tar.gz"
-      sha256 "18677a87e58f66e73f53b461e8ef1173c01409e8085b73382b688101ff93419d"
+      sha256 "990a6d7c03abfb357b36049277bd91ededa459b115cda70c80d50d74ea8009eb"
     end
     on_arm do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-linux-aarch64.tar.gz"
-      sha256 "eecdba30a62e90e59bb58d61ba8e98ff5003a3e7389e8de842a08828829a2bd2"
+      sha256 "a72ed84d72436aa375294221419a76616eea8d16e063a05f8b55992c9079abb2"
     end
     depends_on "zstd"
   end
 
   on_macos do
     depends_on "icu4c@79"
-    on_arm do
-      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-epic-macos-aarch64.tar.gz"
-      sha256 "3ad053afddba509d39d3231825b847da0a7e3ae08965e8088cc14d02a94467e3"
-    end
     on_intel do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-macos-x86_64.tar.gz"
-      sha256 "390a9a040655e83e021ca2d73185c0def55511f61f30f77a8d8624909991ba9f"
+      sha256 "5446016dbad1ca0388a77fdfae548a9ba5ff5712a61bcc7ca19d5aec560e7610"
+    end
+    on_arm do
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-epic-macos-aarch64.tar.gz"
+      sha256 "43cf5780b8f2b79eeca32523adb16d7b2c6e38548080c9ad06a9d17647ffd8a4"
     end
   end
 

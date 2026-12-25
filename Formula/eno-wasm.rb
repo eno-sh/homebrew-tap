@@ -7,15 +7,17 @@ class EnoWasm < Formula
   on_linux do
     on_intel do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-wasm-linux-x86_64.tar.gz"
-      sha256 "0f5f6438c7ecdacf9423d5b0ea8291b6069beac79d8808aba927bcbd504fc0ef"
+      sha256 "b8b99cc0bc4fda2352b626585f031a43492935f34618284d6a0da071514053ce"
     end
     on_arm do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-wasm-linux-aarch64.tar.gz"
-      sha256 "660848cdc2b6c05bf6ec5b29aa6328b967dcdd8160f9758a12c2f4eddae1f7a9"
+      sha256 "6cdfb084718418436e2bf823657c6e774b59f99a8c64cef72346e7d3d511113d"
     end
+    depends_on "zstd"
   end
 
   on_macos do
+    depends_on "icu4c@79"
     on_intel do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-wasm-macos-x86_64.tar.gz"
       sha256 "cd4b404857b2e1dc847d00018b579a8b68e5fcad41e022b78845a3af25e155b3"
@@ -29,10 +31,21 @@ class EnoWasm < Formula
   depends_on "openssl@3"
 
   def install
-    bin.install "eno" => "eno-wasm"
+    libexec.install "eno", "lib"
+    libexec.install "ggml-backends" if File.directory?("ggml-backends")
+    paths = [libexec/"lib", Formula["openssl@3"].opt_lib]
+    if OS.mac?
+      paths << Formula["icu4c@79"].opt_lib
+      (bin/"eno").write_env_script libexec/"eno", DYLD_LIBRARY_PATH: paths.join(":")
+    else
+      paths << Formula["zstd"].opt_lib
+      (bin/"eno").write_env_script libexec/"eno", LD_LIBRARY_PATH: paths.join(":")
+    end
   end
 
   test do
-    assert_match "wasm", shell_output("#{bin}/eno-wasm --version")
+    assert_match version.to_s, shell_output("#{bin}/eno --version")
+    (testpath/"hello.ts").write "const answer: number = 42; console.log(answer);"
+    assert_equal "42", shell_output("#{bin}/eno run hello.ts").strip
   end
 end

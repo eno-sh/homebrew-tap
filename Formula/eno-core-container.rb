@@ -7,21 +7,24 @@ class EnoCoreContainer < Formula
   on_linux do
     on_intel do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-container-linux-x86_64.tar.gz"
-      sha256 "04bf30c44622a568b2f3fdd4003f4d34bde41dc785840e094f1343034cbc50ed"
+      sha256 "9d063b18817d37fd10717f1da4afceac20a28c2798ef1b25eb9b84415b2a517a"
     end
     on_arm do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-container-linux-aarch64.tar.gz"
-      sha256 "b14766b410271e3b62988a8f5ef0f8e2d7170800ae6f316fde129d47dad3cbd0"
+      sha256 "2345c206cba424969bacacdaa198d4b952e8c3e8d412ee2c02ae46dd667f2fdb"
     end
     depends_on "zstd"
   end
 
   on_macos do
-    depends_on arch: :x86_64
     depends_on "icu4c@79"
     on_intel do
       url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-container-macos-x86_64.tar.gz"
-      sha256 "a75d466d83d25ab4a43205c760c20ac8e5dfcb365e826a6d10f302693c657c67"
+      sha256 "7b1dd04870b1d8eae872bb3359bd45eff8e1a2393d1de2017337a10eb51c0094"
+    end
+    on_arm do
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-core-container-macos-aarch64.tar.gz"
+      sha256 "147e25ad28e9d27ad19be512bcec8ff70c5c6d8350a52cf257a6a80b470abac8"
     end
   end
 
@@ -33,16 +36,16 @@ class EnoCoreContainer < Formula
     paths = [libexec/"lib", Formula["openssl@3"].opt_lib]
     if OS.mac?
       paths << Formula["icu4c@79"].opt_lib
-      (bin/"eno-core-container").write_env_script libexec/"eno", DYLD_LIBRARY_PATH: paths.join(":")
+      (bin/"eno").write_env_script libexec/"eno", DYLD_LIBRARY_PATH: paths.join(":")
     else
       paths << Formula["zstd"].opt_lib
-      (bin/"eno-core-container").write_env_script libexec/"eno", LD_LIBRARY_PATH: paths.join(":")
+      (bin/"eno").write_env_script libexec/"eno", LD_LIBRARY_PATH: paths.join(":")
     end
   end
 
   test do
-    assert_match "core-container", shell_output("#{bin}/eno-core-container --version")
+    assert_match version.to_s, shell_output("#{bin}/eno --version")
     (testpath/"hello.ts").write "const answer: number = 42; console.log(answer);"
-    assert_equal "42", shell_output("#{bin}/eno-core-container run hello.ts").strip
+    assert_equal "42", shell_output("#{bin}/eno run hello.ts").strip
   end
 end
