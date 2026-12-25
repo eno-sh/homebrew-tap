@@ -16,6 +16,18 @@ class EnoCore < Formula
     depends_on "zstd"
   end
 
+  on_macos do
+    depends_on "icu4c@79"
+    on_intel do
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-macos-x86_64.tar.gz"
+      sha256 "5446016dbad1ca0388a77fdfae548a9ba5ff5712a61bcc7ca19d5aec560e7610"
+    end
+    on_arm do
+      url "https://github.com/eno-sh/enojs/releases/download/v0.1.0/eno-0.1.0-go-macos-aarch64.tar.gz"
+      sha256 "f929554741dec095b57ad70bf64a2508bf062d3d95e289dedd28d4a75ae1d5f2"
+    end
+  end
+
   depends_on "openssl@3"
 
   def install
