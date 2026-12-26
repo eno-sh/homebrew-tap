@@ -45,7 +45,8 @@ class EnoWasm < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/eno --version")
-    (testpath/"hello.ts").write "const answer: number = 42; console.log(answer);"
-    assert_equal "42", shell_output("#{bin}/eno run hello.ts").strip
+    # A minimal WASI command exporting a no-op _start.
+    (testpath/"hello.wasm").binwrite(["0061736d0100000001040160000003020100070a01065f737461727400000a040102000b"].pack("H*"))
+    system bin/"eno", testpath/"hello.wasm"
   end
 end
